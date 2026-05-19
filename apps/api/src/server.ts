@@ -19,10 +19,12 @@ const openApiDocument = generateOpenApiDocument(serverRouter, {
 
 if (env.NODE_ENV !== "prod") {
   app.use(
-    cors({
-      origin: "*",
-    }),
-  );
+  cors({
+    origin: process.env.FRONTEND_URL,
+    credentials: true,
+  })
+)
+
 }
 
 app.use(express.json());
